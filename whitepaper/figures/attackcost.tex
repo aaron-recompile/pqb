@@ -1,0 +1,34 @@
+% Figure: honest vs forger cost on a log2 axis.
+% QSB as specified: 2^118 (its paper; Grover ~59).
+% Honest: ~2^47 tries (3 x 2^45.43 = 2^47.0; published model 2^47.198 DER trials).
+% PQB forger: SEC 128.108, Grover 64.054; after a second witness Grover 44.94
+%   (published.json PQB security, exposure.second_broadcast_grover).
+% Classical forger after any number of witnesses: the ECDSA co-signature, ~2^128
+%   (published.json PQB cosig.classical_bits).
+\begin{tikzpicture}[x=0.072cm, y=0.5cm]
+  \newcommand{\cbar}[5]{% y, value, fill style, label, value text
+    \fill[#3] (0,#1-0.33) rectangle (#2,#1+0.33);
+    \draw[ink, line width=0.4pt] (0,#1-0.33) rectangle (#2,#1+0.33);
+    \node[anchor=east, font=\sffamily\scriptsize, align=right] at (-1.5,#1) {#4};
+    \node[anchor=west, font=\sffamily\scriptsize\bfseries, fill=white, inner sep=1pt] at (#2+1,#1) {#5};}
+  % grid and axis
+  \foreach \v in {0,16,...,144}{
+    \draw[black!12] (\v,-0.4) -- (\v,12.4);
+    \draw[ink] (\v,-0.4) -- (\v,-0.55) node[below, font=\sffamily\scriptsize] {$2^{\v}$};
+  }
+  \draw[ink, line width=0.6pt] (0,-0.4) -- (144,-0.4);
+  \node[lab] at (72,-1.9) {work on a log scale: tries, digest evaluations, or Grover queries};
+  % Category 1 line across the quantum group
+  \draw[ink, dashed, line width=0.9pt] (64,6.1) -- (64,9.0) node[above, font=\sffamily\scriptsize, fill=white, inner sep=1pt] {NIST Category 1 ($2^{64}$)};
+  % groups
+  \node[anchor=east, ttl] at (-1.5,12.0) {Honest spender};
+  \cbar{11.0}{47.0}{honest!55}{\scheme spending transaction\\(three searches)}{$\approx2^{47}$}
+  \node[anchor=east, ttl] at (-1.5,9.6) {Forger, quantum};
+  \cbar{8.6}{59.0}{forger!22}{\qsb as specified}{$\approx2^{59}$}
+  \cbar{7.6}{64.05}{forger!70}{\scheme, one witness public}{$2^{64.05}$}
+  \cbar{6.6}{44.94}{forger!40}{\scheme, two witnesses public}{$2^{44.94}$}
+  \node[anchor=east, ttl] at (-1.5,5.2) {Forger, classical};
+  \cbar{4.2}{118}{forger!22}{\qsb as specified}{$\approx2^{118}$}
+  \cbar{3.2}{128.1}{forger!70}{\scheme, one witness public}{$2^{128.1}$}
+  \cbar{2.2}{128}{chain!55}{\scheme, any number public (ECDSA)}{$\approx2^{128}$}
+\end{tikzpicture}

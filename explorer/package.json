@@ -1,0 +1,31 @@
+{
+  "name": "pqb-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PQB Explorer: a block explorer for post-quantum Bitcoin transactions (PQB, QSB), built on the mempool.space API",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "test": "node --test --disable-warning=ExperimentalWarning \"test/*.test.ts\"",
+    "build": "node --disable-warning=ExperimentalWarning build.ts",
+    "dev": "node --disable-warning=ExperimentalWarning serve.ts",
+    "shaders:render": "node --disable-warning=ExperimentalWarning tools/render-backdrop.ts",
+    "og": "node --disable-warning=ExperimentalWarning tools/render-og.ts && python3 tools/og.py",
+    "templates": "python3 tools/export_templates.py",
+    "index": "node --disable-warning=ExperimentalWarning src/node/indexer.ts",
+    "bridge": "node --disable-warning=ExperimentalWarning src/node/bridge.ts"
+  },
+  "dependencies": {
+    "vgpu": "0.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "wrangler": "4.136.0"
+  },
+  "overrides": {
+    "undici": "7.29.1"
+  }
+}

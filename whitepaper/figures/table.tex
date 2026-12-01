@@ -1,0 +1,14 @@
+% Figure: one table entry opens at two rungs of HASH160 = RIPEMD160 o SHA256.
+\begin{tikzpicture}
+  \node[hbox, text width=2.0cm, minimum height=0.9cm] (s) {secret $s_i$};
+  \node[nbox, right=2.3cm of s, text width=2.4cm, minimum height=0.9cm] (h) {$\mathrm{SHA256}(s_i)$};
+  \node[cbox, right=2.3cm of h, text width=3.3cm, minimum height=0.9cm] (c) {$C_i=\mathrm{RIPEMD160}(\cdot)$\\{\scriptsize 20 bytes, in the script}};
+  \draw[arr] (s) -- node[above, lab]{SHA256} (h);
+  \draw[arr] (h) -- node[above, lab]{RIPEMD160} (c);
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, line width=0.6pt]
+     ($(s.south west)+(0,-0.15)$) -- ($(c.south east)+(0,-0.15)$)
+     node[midway, below=6pt, font=\sffamily\scriptsize, align=center] {\textbf{Round 1}: the spending transaction reveals $s_i$;\\the script runs \texttt{OP\_HASH160 <C\_i> OP\_EQUALVERIFY}};
+  \draw[decorate, decoration={brace, amplitude=5pt}, line width=0.6pt]
+     ($(h.north west)+(0,0.15)$) -- ($(c.north east)+(0,0.15)$)
+     node[midway, above=6pt, font=\sffamily\scriptsize, align=center] {\textbf{Round 2}: the spending transaction reveals $\mathrm{SHA256}(s_i)$;\\the script runs \texttt{OP\_RIPEMD160 <C\_i> OP\_EQUALVERIFY}};
+\end{tikzpicture}

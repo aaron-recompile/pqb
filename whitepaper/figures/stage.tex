@@ -1,0 +1,19 @@
+% Figure: one puzzle stage, as the script evaluates it and as the grinder searches it.
+\begin{tikzpicture}
+  \node[hbox, text width=2.4cm, minimum height=1.0cm] (tx) at (0,0) {spending\\transaction\\{\scriptsize (+ deleted entries)}};
+  \node[nbox, text width=2.0cm, minimum height=1.0cm] (z) at (3.45,0) {transaction\\digest $z_i$};
+  \node[box, fill=white, text width=3.1cm, minimum height=1.0cm] (rec) at (6.95,0) {key recovery\\$P=r^{-1}(s_jR-z_iG)$};
+  \node[nbox, text width=1.9cm, minimum height=1.0cm] (enc) at (10.25,0) {serialise\\{\scriptsize ($m$ ways)}};
+  \node[nbox, text width=1.5cm, minimum height=1.0cm] (h) at (12.85,0) {SHA256};
+  \node[gbox, text width=2.4cm, minimum height=1.0cm] (der) at (12.85,-2.0) {strict DER?\\$\Pr\approx2^{-45.43}$};
+  \node[cbox, text width=3.3cm, minimum height=1.0cm] (menu) at (6.95,-2.0) {menu entry $\sigma_j=(r,s_j)$\\{\scriptsize $j<K$, opened by a secret}};
+  \draw[arr] (tx) -- node[above, lab]{legacy} node[below, lab]{sighash} (z);
+  \draw[arr] (z) -- (rec);
+  \draw[arr] (rec) -- (enc);
+  \draw[arr] (enc) -- (h);
+  \draw[arr] (h) -- (der);
+  \draw[arr] (menu) -- (rec);
+  \node[lab, align=left, anchor=north west, text width=13.8cm] at (-1.2,-2.85)
+    {Script: \texttt{CHECKSIGVERIFY} (pin), \texttt{CHECKMULTISIGVERIFY} (Round~1) or the final \texttt{CHECKMULTISIG} (Round~2) forces the key to be $P$;
+     then \texttt{SHA256 0 CHECKSIG} against an empty key enforces only DER validity (a round drops the result; the pin's stays on the stack unread).};
+\end{tikzpicture}

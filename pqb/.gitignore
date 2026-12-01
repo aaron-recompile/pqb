@@ -1,0 +1,38 @@
+# --- secrets: the seed IS the spending authority -------------------------------------------
+*.key
+seed.key
+pqvault/
+*.vault/
+SPENT-DO-NOT-REUSE
+journal.jsonl
+.env
+.env.*
+!.env.example
+
+# --- the consensus oracle is built locally against a Bitcoin Core tree ---------------------
+src/pqb/_research/lab/sxlab
+src/pqb/_research/lab/t03lab
+*.o
+
+# --- python --------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# --- editors / os --------------------------------------------------------------------------
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# --- pqb cloud: per-run state, logs and reports (no secrets, but not source) ----------
+pqcloud/
+
+# the relay's dependencies, if any are ever installed
+node_modules/

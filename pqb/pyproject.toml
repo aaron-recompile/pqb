@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqbitcoin"
+version = "0.1.0"
+description = "PQB (Post-Quantum Bitcoin): quantum-resistant Bitcoin spending with no fork. Unaudited research code."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["bitcoin", "post-quantum", "hash-based-signatures", "script", "findanddelete"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+]
+
+# Exact pins. The one runtime dependency is libsecp256k1 through coincurve: Bitcoin Core's own
+# curve implementation, so pqb does no elliptic curve arithmetic of its own.
+dependencies = ["coincurve==21.0.0"]
+
+[project.optional-dependencies]
+dev = ["flake8==7.1.1"]
+
+[project.scripts]
+pqb = "pqb.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fireblocks-labs/pqb"
+Issues = "https://github.com/fireblocks-labs/pqb/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pqb*"]
+
+[tool.setuptools.package-data]
+pqb = [
+    "data/*.json",
+    "data/*.txt",
+    "_research/*.json",
+    "_research/*.tsv",
+    "_research/*.md",
+    "_research/lab/*",
+    "_research/lab/prebuilt/SOURCE",
+    "_research/lab/prebuilt/*/*",
+    "_research/_vendor/test_framework/*.py",
+    "_research/_vendor/test_framework/*.md",
+    "_research/_vendor/test_framework/crypto/*.py",
+    # not a package (wasm/shim has no __init__.py): pqb.wasm.boot() puts shim/ on sys.path
+    "wasm/shim/coincurve/*.py",
+]
+
+[tool.flake8]
+max-line-length = 100

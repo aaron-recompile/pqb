@@ -1,0 +1,5 @@
+[flake8]
+max-line-length = 100
+# _research/ is vendored verbatim from the research tree and from Bitcoin Core. It is not ours to
+# reformat: `tools/vendor.py --check` has to keep reproducing it byte for byte.
+exclude = .git,__pycache__,build,dist,src/pqb/_research

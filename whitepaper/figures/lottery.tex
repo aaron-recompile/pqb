@@ -1,0 +1,46 @@
+% Figure: the hash-to-DER puzzle as a lottery. DER layout for a 32-byte digest with
+% len(r)=12, len(s)=13 (one of 24 admissible splits); prefix 30 1D 02 is the fixed start
+% of every 32-byte strict-DER signature (docs/OUTSOURCING.md). p = 2^-45.4259 (fleet.py LOG2_P);
+% 2^45.4259 = 4.73e13 (arithmetic).
+\begin{tikzpicture}
+  % top: one try
+  \node[hbox, text width=2.4cm] (t) at (0,0) {this transaction\\+ this choice};
+  \node[nbox, text width=1.4cm] (z) at (3.2,0) {digest $z$};
+  \node[nbox, text width=2.0cm] (k) at (6.0,0) {recovered key\\{\scriptsize 33 or 65 bytes}};
+  \node[nbox, text width=1.3cm] (h) at (8.75,0) {SHA-256};
+  \node[box, fill=white, text width=3.2cm] (q) at (12.0,0) {\textbf{does it parse as a\\valid signature?}};
+  \draw[arr] (t) -- (z); \draw[arr] (z) -- (k); \draw[arr] (k) -- (h); \draw[arr] (h) -- (q);
+  \node[gbox, text width=3.2cm, anchor=north] (win) at (12.0,-0.85) {\textbf{yes: about 1 in $2^{45.4}$}\\{\scriptsize $\approx$ 1 in 47 trillion}};
+  \draw[arr, mute] ($(q.north)$) -- ++(0,0.55) -| node[pos=0.25, above, lab]{no: change the choice and try again} (t.north);
+  % bottom: the 32 bytes
+  \def\w{0.42}
+  \begin{scope}[shift={(-1.25,-3.25)}]
+    \foreach \i in {0,...,31}{
+      \pgfmathtruncatemacro{\kind}{(\i<4 || \i==16 || \i==17) ? 1 : ((\i==4 || \i==18) ? 2 : (\i==31 ? 3 : 0))}
+      \ifcase\kind
+        \draw[black!45, fill=white] (\i*\w,0) rectangle ++(\w,0.55);
+      \or
+        \draw[ink, fill=ink!80] (\i*\w,0) rectangle ++(\w,0.55);
+      \or
+        \draw[ink, pattern=north east lines, pattern color=honest] (\i*\w,0) rectangle ++(\w,0.55);
+      \or
+        \draw[black!45, fill=chain!25] (\i*\w,0) rectangle ++(\w,0.55);
+      \fi
+    }
+    \foreach \i/\t in {0/30,1/1D,2/02,3/0C,16/02,17/0D}{
+      \node[text=white, font=\ttfamily\scriptsize\bfseries] at (\i*\w+\w/2,0.275) {\t};
+    }
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror}] (4*\w,-0.08) -- (16*\w,-0.08) node[midway, below=5pt, lab]{$r$: 12 bytes};
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror}] (18*\w,-0.08) -- (31*\w,-0.08) node[midway, below=5pt, lab]{$s$: 13 bytes};
+    \node[lab, anchor=south] at (31*\w+\w/2,0.6) {hashtype};
+    \node[lab, anchor=south] at (2*\w,0.6) {header, length, tag};
+    \node[lab, anchor=south] at (17*\w,0.6) {tag, length};
+    % legend
+    \begin{scope}[shift={(0,-1.25)}]
+      \draw[ink, fill=ink!80] (0,0) rectangle ++(0.3,0.3); \node[lab, anchor=west] at (0.35,0.15) {must be exactly this byte (6 bytes)};
+      \draw[ink, pattern=north east lines, pattern color=honest] (5.2,0) rectangle ++(0.3,0.3); \node[lab, anchor=west] at (5.55,0.15) {sign bit must be 0 (2 bits)};
+      \draw[black!45, fill=white] (9.2,0) rectangle ++(0.3,0.3); \node[lab, anchor=west] at (9.55,0.15) {anything};
+      \draw[black!45, fill=chain!25] (11.0,0) rectangle ++(0.3,0.3); \node[lab, anchor=west] at (11.35,0.15) {any byte (consensus)};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}

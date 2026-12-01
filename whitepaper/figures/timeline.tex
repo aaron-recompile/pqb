@@ -1,0 +1,36 @@
+% Figure: timeline. Dates from refs.bib (checked against primary sources 2026-10-07) and
+% x = 1.42 cm per month from 1 Feb 2026; Heilman (Apr 2024) sits
+% left of an axis break.
+\begin{tikzpicture}[x=1.38cm]
+  \newcommand{\evu}[6]{% x, height, colour, title, line2, line3 (label above the axis)
+    \draw[#3, line width=0.6pt] (#1,0) -- (#1,#2);
+    \fill[#3] (#1,0) circle (2.2pt);
+    \node[font=\sffamily\scriptsize, align=center, anchor=south, inner sep=2pt]
+      at (#1,#2) {\textbf{#4}\\#5\\{\color{mute}#6}};}
+  \newcommand{\evd}[6]{% the same, label below the axis
+    \draw[#3, line width=0.6pt] (#1,0) -- (#1,-#2);
+    \fill[#3] (#1,0) circle (2.2pt);
+    \node[font=\sffamily\scriptsize, align=center, anchor=north, inner sep=2pt]
+      at (#1,-#2) {\textbf{#4}\\#5\\{\color{mute}#6}};}
+  % axis
+  \draw[line width=0.8pt, ink] (-1.55,0) -- (-1.25,0);
+  \draw[line width=0.8pt, ink] (-1.05,0) -- (0,0);
+  \draw[-{Stealth[length=2mm]}, line width=0.8pt, ink] (0,0) -- (9.15,0);
+  \draw[ink] (-1.27,-0.12) -- (-1.17,0.12) (-1.13,-0.12) -- (-1.03,0.12);
+  \foreach \m in {0,...,8}{\draw[ink] (\m,-0.07) -- (\m,0.07);}
+  % events
+  \evu{-1.45}{1.0}{black!55}{Heilman}{Lamport in Script}{Apr 2024}
+  \node[font=\sffamily\scriptsize, text=mute, anchor=north, fill=white, inner sep=1pt] at (-1.45,-0.1) {2024};
+  \evd{0.33}{0.9}{black!45}{BIP 360 (P2MR)}{merged as draft}{11 Feb}
+  \evu{0.8}{1.85}{honest}{Binohash}{FindAndDelete + HORS}{25 Feb}
+  \evu{1.63}{0.75}{honest}{sha2-ecdsa}{hash = signature}{20 Mar}
+  \evd{2.27}{1.75}{honest}{QSB paper}{hash-to-sig puzzle}{9 Apr}
+  \evu{6.83}{1.0}{honest}{First QSB}{spending transaction mined}{26 Aug, block 964,199}
+  \evd{7.5}{0.9}{black!45}{QSB contest}{GPU grinding}{16 Sep}
+  \evu{8.4}{1.95}{good!70!black}{PQB}{this paper}{22 Oct}
+  % month labels last, on white, so event lines pass behind them
+  \foreach \m/\l in {0/Feb,1/Mar,2/Apr,3/May,4/Jun,5/Jul,6/Aug,7/Sep,8/Oct}{
+    \node[font=\sffamily\scriptsize, text=mute, anchor=north, fill=white, inner sep=1pt] at (\m+0.5,-0.1) {\l};
+  }
+  \node[font=\sffamily\scriptsize\bfseries, text=mute, anchor=north, fill=white, inner sep=1pt] at (-0.55,-0.1) {2026};
+\end{tikzpicture}

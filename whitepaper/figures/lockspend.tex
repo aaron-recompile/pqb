@@ -1,0 +1,33 @@
+% Figure: lock vs spend, what is on chain at each step. Numbers:
+% published.json versions.v1 (4,696 B, n=109, K=12/16/16, 62 items, 1,426 B); Table tab:witness;
+% spend 1,510 vB = 1,426 B scriptSig + 84 B (Spend.assemble, one P2WPKH output).
+\begin{tikzpicture}
+  % lock transaction
+  \node[ttl, anchor=west] at (0,4.25) {1. Locking transaction};
+  \node[lab, anchor=west] at (0,3.85) {creates the locking script};
+  \node[nbox, text width=2.4cm, anchor=north west] (lin) at (0,3.45) {\textbf{input}\\{\scriptsize an ordinary deposit,\\signed as usual}};
+  \node[cbox, text width=3.65cm, anchor=north west, align=left] (lout) at (2.95,3.45)
+    {\textbf{output: the locking script}\\[1pt]{\scriptsize bare script, 4,696 bytes:\\
+     \textbullet\ an ECDSA key hash\\
+     \textbullet\ 109 hash commitments\\\phantom{\textbullet\ }+ 109 dummy signatures\\
+     \textbullet\ 3 menus of SHA-1 hashes\\\phantom{\textbullet\ }(12, 16, 16 entries)\\
+     \textbullet\ 3 puzzle checks}};
+  \draw[arr] (lin.east |- lout.west) -- (lout.west);
+  % spend transaction
+  \node[ttl, anchor=west] at (8.3,4.25) {2. Spending transaction};
+  \node[lab, anchor=west] at (8.3,3.85) {about 1,510 vB};
+  \node[hbox, text width=3.75cm, anchor=north west, align=left] (sin) at (8.3,3.45)
+    {\textbf{input: 62 items, 1,426 B}\\[1pt]{\scriptsize
+     \textbullet\ ECDSA co-signature\\\phantom{\textbullet\ }and its key\\
+     \textbullet\ 20 secrets: 17 HORS\\\phantom{\textbullet\ }+ 3 menu entries\\
+     \textbullet\ 3 keys recovered from\\\phantom{\textbullet\ }this transaction\\
+     \textbullet\ 17 dummy keys, 20 indices}};
+  \node[nbox, text width=2.0cm, anchor=north west] (sout) at (13.0,3.45) {\textbf{output}\\{\scriptsize any address}};
+  \draw[arr] (sin.east |- sout.west) -- (sout.west);
+  \draw[arr, chain!80!black, line width=1.1pt] (lout.east) to[out=0, in=180] node[above, lab, pos=0.5]{spends} (sin.west);
+  % what an attacker sees
+  \node[gbox, text width=6.9cm, anchor=north west] (a1) at (0,-0.15)
+    {\textbf{While locked:} only hashes and fixed signatures.};
+  \node[fbox, solid, fill=chain!12, text width=6.65cm, anchor=north west] (a2) at (8.3,-0.15)
+    {\textbf{After the spending transaction:}\\20 secrets are public,\\{\scriptsize but three hash puzzles tie them to this transaction.\\Reusing them costs $2^{128.1}$ ($2^{64.05}$ with Grover),\\and without Shor a forger also needs the ECDSA key.}};
+\end{tikzpicture}

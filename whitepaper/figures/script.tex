@@ -1,0 +1,38 @@
+% Figure: section layout of the PQB locking script, to scale. Byte ranges and opcode counts from
+% `pqb inspect PQB` (v1 published artefact, sha256 c921210b...bc1c).
+\begin{tikzpicture}[x=0.0029cm]
+  \def\h{0.8}
+  \fill[black!15, draw=ink] (0,0) rectangle (4,\h);
+  \fill[chain!70, draw=ink] (4,0) rectangle (29,\h);
+  \fill[honest!22, draw=ink] (29,0) rectangle (295,\h);
+  \fill[chain!30, draw=ink] (295,0) rectangle (3675,\h);
+  \fill[honest!40, draw=ink] (3675,0) rectangle (4175,\h);
+  \fill[honest!60, draw=ink] (4175,0) rectangle (4696,\h);
+  \node at (162,\h/2) {pin};
+  \node at (1985,\h/2) {shared chained table (109 entries)};
+  \node at (3925,\h/2) {Round 1};
+  \node[text=white] at (4435,\h/2) {\textbf{Round 2}};
+  \draw[ink] (16,\h) -- (16,\h+0.25) node[above, font=\sffamily\scriptsize, anchor=south west, xshift=-4pt] {ECDSA co-signature (25\,B)};
+  \foreach \x/\l in {0/0,295/295,3675/3675,4175/4175,4696/4696}{
+    \draw (\x,0) -- (\x,-0.12) node[below, font=\sffamily\scriptsize] {\l};
+  }
+  \node[lab, anchor=east] at (0,\h/2) {byte\ };
+  % opcode budget bar
+  \begin{scope}[shift={(0,-1.35)}, x=0.0706cm]
+    \def\hh{0.45}
+    \fill[black!15, draw=ink] (0,0) rectangle (2,\hh);
+    \fill[chain!70, draw=ink] (2,0) rectangle (6,\hh);
+    \fill[honest!22, draw=ink] (6,0) rectangle (16,\hh);
+    \fill[honest!40, draw=ink] (16,0) rectangle (102,\hh);
+    \fill[honest!60, draw=ink] (102,0) rectangle (199,\hh);
+    \draw[ink, dashed] (199,0) rectangle (201,\hh);
+    \node[font=\sffamily\scriptsize] at (11,\hh/2) {pin 10};
+    \node[font=\sffamily\scriptsize] at (59,\hh/2) {Round 1: 86 opcodes};
+    \node[font=\sffamily\scriptsize, text=white] at (150.5,\hh/2) {\textbf{Round 2: 97 opcodes}};
+    \node[lab, anchor=east] at (0,\hh/2) {opcodes\ };
+  \end{scope}
+  \node[lab, anchor=north west, align=left] at (0,-1.55)
+    {depth guard 4\,B / 2 ops;\ \ ECDSA co-signature 25\,B / 4 ops;\ \ pin 266\,B / 10 ops;\\
+     table 3{,}380\,B / 0 ops;\ \ Round 1 500\,B / 86 ops;\ \ Round 2 521\,B / 97 ops, ending the script in \texttt{CHECKMULTISIG}.\\
+     Opcodes used: 199 of 201 (the dashed slot is the 2 left over).};
+\end{tikzpicture}

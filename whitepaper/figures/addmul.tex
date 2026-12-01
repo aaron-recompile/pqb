@@ -1,0 +1,29 @@
+% Figure: honest costs add, forger odds multiply. p = 2^-45.4259 per try (fleet.py LOG2_P);
+% m = 6/12/4 (published.json); SEC = 3*45.4259 - log2(288) = 128.108; honest total about 2^47
+% (3 x 2^45.43 = 2^47.0; published model 2^47.198 DER trials).
+\begin{tikzpicture}
+  \tikzset{dial/.style={circle, draw=ink, line width=0.7pt, minimum size=0.62cm, inner sep=0pt, font=\sffamily\scriptsize\bfseries}}
+  % owner lane
+  \node[ttl, anchor=west] at (-0.3,2.15) {The owner: three dials, one at a time};
+  \node[hbox, text width=2.75cm, minimum height=1.25cm] (p) at (1.35,0.85) {\textbf{pin}\\{\scriptsize turn \texttt{nLockTime},\\\texttt{nSequence}}};
+  \node[hbox, text width=2.75cm, minimum height=1.25cm] (r1) at (5.0,0.85) {\textbf{Round 1}\\{\scriptsize turn the choice\\of 8 entries}};
+  \node[hbox, text width=2.75cm, minimum height=1.25cm] (r2) at (8.65,0.85) {\textbf{Round 2}\\{\scriptsize turn the choice\\of 9 entries}};
+  \draw[arr] (p) -- node[above, lab]{fixed} (r1);
+  \draw[arr] (r1) -- node[above, lab]{fixed} (r2);
+  \foreach \n in {p,r1,r2}{\node[lab, below=1pt of \n] {$\approx 2^{45.4}$ to hit};}
+  \node[gbox, text width=3.3cm, minimum height=1.25cm] (hon) at (13.1,0.85) {\textbf{costs add}\\three puzzles\\{\scriptsize one after another}};
+  \draw[arr] (r2) -- (hon);
+  % divider
+  \draw[black!25] (-0.3,-0.6) -- (14.9,-0.6);
+  % forger lane
+  \node[ttl, anchor=west] at (-0.3,-1.0) {The forger: one dial, three targets at once};
+  \node[fbox, text width=2.75cm, minimum height=1.25cm] (tx) at (1.35,-2.75) {\textbf{his transaction $\mathit{tx}'$}\\{\scriptsize the only thing\\he can change}};
+  \node[fbox, text width=2.75cm] (fp) at (5.9,-1.75) {pin passes?\\[-1pt]{\scriptsize $6p$}};
+  \node[fbox, text width=2.75cm] (f1) at (5.9,-2.75) {Round 1 passes?\\[-1pt]{\scriptsize $12p$, choice fixed}};
+  \node[fbox, text width=2.75cm] (f2) at (5.9,-3.75) {Round 2 passes?\\[-1pt]{\scriptsize $4p$, choice fixed}};
+  \foreach \n in {fp,f1,f2}{\draw[farr] (tx.east) -- (\n.west);}
+  \node[box, fill=forger!16, text width=5.0cm, minimum height=1.6cm] (forg) at (11.85,-2.75)
+    {\textbf{odds multiply}\\$\bigl(2^{45.43}\bigr)^3 / (6\cdot12\cdot4) = 2^{128.1}$\\{\scriptsize digest evaluations; $2^{64.05}$ Grover queries}};
+  \draw[decorate, decoration={brace, amplitude=5pt}, line width=0.6pt] ($(fp.north east)+(0.12,0)$) -- ($(f2.south east)+(0.12,0)$) coordinate[midway] (br);
+  \draw[farr, solid] ($(br)+(0.25,0)$) -- node[above, lab]{all} node[below, lab]{together} (forg.west);
+\end{tikzpicture}

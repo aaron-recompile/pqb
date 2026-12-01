@@ -1,0 +1,48 @@
+% Figure: the spend pipeline, lock -> pin -> round 1 -> round 2 -> witness.
+% Numbers: n, t, K, m from src/pqb/data/published.json (PQB); search sizes from
+% src/pqb/fleet.py (LOG2_P = 45.4259) and src/pqb/grind.py (PIN_NONCE_SPACE ~ 2^61.16);
+% tries per EC multiplication 72/192/64 (m*K); hours per solution 2.21/2.06/2.79 and
+% P(solution in space) 0.786/0.941 (fleet.stage_models, tests/test_cloud.py).
+\begin{tikzpicture}[
+  stage/.style={box, text width=2.75cm, minimum height=3.4cm, anchor=north},
+  row/.style={font=\sffamily\scriptsize, text=mute, anchor=east, align=right}]
+  \node[stage, fill=chain!25] (lock) at (0,0) {\textbf{Locking script}\\[3pt]
+     bare script\\4{,}696\,B, 199/201 ops\\[3pt]
+     109 commitments\\3 menus (12, 16, 16)};
+  \node[stage, fill=honest!13] (pin) at (3.55,0) {\textbf{Pin}\\[3pt]
+     vary \texttt{nSequence},\\\texttt{nLockTime}\\[3pt]
+     $z_0$ = digest of $\mathit{tx}$\\[2pt]
+     $\mathrm{SHA256}(P_0)\in\mathcal{D}$?};
+  \node[stage, fill=honest!13] (r1) at (7.1,0) {\textbf{Round 1}\\[3pt]
+     choose 8 of 109\\entries\\[3pt]
+     delete their dummies\\$\Rightarrow z_1$\\[2pt]
+     $\mathrm{SHA256}(P_1)\in\mathcal{D}$?};
+  \node[stage, fill=honest!13] (r2) at (10.65,0) {\textbf{Round 2}\\[3pt]
+     choose 9 of the\\other 101\\[3pt]
+     delete all 17 dummies\\$\Rightarrow z_2$\\[2pt]
+     $\mathrm{SHA256}(P_2)\in\mathcal{D}$?};
+  \node[stage, fill=good!14] (wit) at (14.2,0) {\textbf{Spending transaction}\\[3pt]
+     62 \texttt{scriptSig} items\\1{,}426\,B\\[3pt]
+     20 secrets revealed\\(17 HORS + 3 menu)};
+  \draw[arr] (lock.east) -- (pin.west);
+  \draw[arr] (pin.east) -- (r1.west);
+  \draw[arr] (r1.east) -- (r2.west);
+  \draw[arr] (r2.east) -- (wit.west);
+  % rows of numbers under the three stages
+  \foreach \y/\l in {-3.75/search space, -4.2/tries per curve mult., -4.65/hours on one 4090, -5.1/space holds a solution}{
+    \node[row] at (1.75,\y) {\l};
+  }
+  \foreach \x/\a/\b/\c/\d in {3.55/{$2^{61.2}$ nonces}/72/2.21/{yes}, 7.1/{$\binom{109}{8}\approx2^{38.5}$}/192/2.06/{79\%}, 10.65/{$\binom{101}{9}\approx2^{40.9}$}/64/2.79/{94\%}}{
+    \node[font=\sffamily\scriptsize] at (\x,-3.75) {\a};
+    \node[font=\sffamily\scriptsize] at (\x,-4.2) {\b};
+    \node[font=\sffamily\scriptsize] at (\x,-4.65) {\c};
+    \node[font=\sffamily\scriptsize] at (\x,-5.1) {\d};
+  }
+  \begin{scope}[on background layer]
+    \fill[black!4, rounded corners=2pt] (-1.4,-3.5) rectangle (12.2,-5.35);
+  \end{scope}
+  \draw[forger, line width=0.8pt, dashed] (r2.north) -- ++(0,0.45) coordinate (top2) -- (top2 -| pin.north);
+  \draw[forger, line width=0.8pt, dashed] (r1.north) -- (r1.north |- top2);
+  \draw[farr] (top2 -| pin.north) -- (pin.north);
+  \node[font=\sffamily\scriptsize, text=forger, anchor=south] at ($(top2 -| r1.north)+(0,0.02)$) {a round's space, searched to the end, holds no solution: re-pin};
+\end{tikzpicture}

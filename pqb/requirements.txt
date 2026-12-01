@@ -1,0 +1,3 @@
+# Exact pins. Regenerate with `pip freeze`, and commit the result -- a reproducible dependency
+# set is part of being able to reproduce the published artefacts.
+coincurve==21.0.0

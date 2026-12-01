@@ -1,0 +1,53 @@
+# The explorer on Cloudflare: static site + /index/<network>.json from KV + a cron that keeps
+# the index current. Setup and the one-time backfill are in worker/README.md.
+name = "pqb-explorer"
+main = "worker/index.ts"
+compatibility_date = "2026-09-01"
+# Declaring any route below turns workers.dev off; uncomment this to keep it on as well, and
+# uncomment preview_urls to stop previews publishing the site on a second hostname. Both have to
+# stay top-level: under a table header they parse as that table's key and are silently ignored.
+# workers_dev = true
+# preview_urls = false
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# /tx/…, /address/… are app routes: serve index.html for them
+not_found_handling = "single-page-application"
+# Every request goes through the Worker. Two reasons: a module or stylesheet must never be
+# served the single-page-app shell, because a script answered with text/html takes the whole
+# import graph down and the page then sits on its placeholder with nothing to read. And the canonical
+# host redirect below has to see every path, not only the ones the Worker happens to own.
+run_worker_first = true
+
+[[kv_namespaces]]
+binding = "INDEX"
+# Your own namespace: run `npx wrangler kv namespace create INDEX` and paste the id it prints
+# here (an identifier, not a secret). See "Deploying to Cloudflare" in README.md.
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[triggers]
+# every 10 minutes: the blocks since the last run (while backfilling, up to 80 s of scanning per network)
+crons = ["*/10 * * * *"]
+
+# Serve it from a domain you own. Uncomment and edit to publish on one: a Worker custom domain
+# makes wrangler create the DNS record and manage the certificate, and SITE_HOST/SITE_ALIASES
+# make the Worker 301 every other name onto the canonical one. Leave it all commented out to
+# serve from workers.dev.
+#
+# Worth knowing before you choose workers.dev: it is shared-abuse space that blocklists refuse
+# wholesale, and an untyped blocklist rule does not apply to the top-level document, so the
+# HTML paints while every script and stylesheet is refused, and the site sits on its placeholder
+# forever on any phone with a content blocker. A domain of your own removes the failure class.
+#
+# [[routes]]
+# pattern = "example.com"
+# custom_domain = true
+#
+# [[routes]]
+# pattern = "www.example.com"
+# custom_domain = true
+#
+# [vars]
+# SITE_HOST = "example.com"
+# SITE_ALIASES = "www.example.com,pqb-explorer.<your-subdomain>.workers.dev"

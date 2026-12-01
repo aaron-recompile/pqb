@@ -1,0 +1,8 @@
+name = "pqb-relay"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+# no request logs: the Authorization header of every request is a vast.ai key
+[observability]
+enabled = false

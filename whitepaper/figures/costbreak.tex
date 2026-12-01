@@ -1,0 +1,36 @@
+% Figure: what a spend costs.
+% Top: shipped configuration (all encodings), rounds enumerated. median 6.5, expected 8.0 (7.98), p90 15.4 (Table tab:hours).
+%   (Table tab:hours; fleet.expected_hours / simulate(n=40000)).
+%   search about $3 (8 RTX 4090-hours; five measured runs $1.06-$3.79, mean $1.98);
+%   chain fees: published model 6,303 vB at 1 sat/vB x $85,000/BTC = $5.36 (published.json versions.v1 cost.chain_vb).
+\begin{tikzpicture}
+  \newcommand{\hbarr}[5]{% y, value(scaled), style, label, value text
+    \fill[#3] (0,#1-0.19) rectangle (#2,#1+0.19);
+    \draw[ink, line width=0.4pt] (0,#1-0.19) rectangle (#2,#1+0.19);
+    \node[anchor=east, font=\sffamily\scriptsize, align=right] at (-0.15,#1) {#4};
+    \node[anchor=west, font=\sffamily\scriptsize\bfseries] at (#2+0.08,#1) {#5};}
+  % ---- hours (0.4 cm per hour)
+  \node[ttl, anchor=east] at (-0.15,2.55) {Hours on one RTX 4090};
+  \foreach \v in {0,5,10,15,20}{
+    \draw[black!12] (\v*0.4,-0.4) -- (\v*0.4,2.3);
+    \node[font=\sffamily\scriptsize, anchor=north] at (\v*0.4,-0.4) {\v\,h};
+  }
+  \draw[ink] (0,-0.4) -- (8.0,-0.4);
+  \hbarr{1.7}{2.60}{honest!30}{median}{6.5}
+  \hbarr{1.05}{3.19}{honest!65}{expected}{8.0}
+  \hbarr{0.4}{6.16}{honest!30}{90th percentile}{15.4}
+  % ---- dollars (0.7 cm per dollar)
+  \begin{scope}[shift={(0,-4.1)}]
+    \node[ttl, anchor=east] at (-0.15,2.55) {Dollars per spending transaction};
+    \foreach \v in {0,2,4,6,8,10}{
+      \draw[black!12] (\v*0.7,-0.4) -- (\v*0.7,2.3);
+      \node[font=\sffamily\scriptsize, anchor=north] at (\v*0.7,-0.4) {\$\v};
+    }
+    \draw[ink] (0,-0.4) -- (7.0,-0.4);
+    \hbarr{1.6}{2.1}{honest!65}{search, expected}{$\approx$\$3}
+    \hbarr{0.95}{3.75}{chain!80}{chain fees, both transactions, 1 sat/vB}{$\approx$\$5.4}
+  \end{scope}
+  \node[lab, anchor=north, text width=14cm] at (2.2,-4.95) {The search costs about \$3 (8 RTX 4090-hours); five measured runs cost
+    \$1.06--\$3.79, mean \$1.98. Chain fees: 6{,}303 vB for the locking
+    transaction plus the spending transaction, at 1 sat/vB and \$85{,}000 per BTC.};
+\end{tikzpicture}

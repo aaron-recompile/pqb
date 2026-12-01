@@ -1,0 +1,21 @@
+% Figure: the two quantum threats. Shor runs a public key backwards; Grover only takes a
+% square root off a hash search. No numbers beyond 2^128 -> 2^64 (the square root).
+\begin{tikzpicture}[node distance=1.0cm]
+  % --- Shor row
+  \node[ttl, anchor=west] at (-0.2,1.35) {Signatures (ECDSA, Schnorr)};
+  \node[hbox, minimum width=2.6cm, minimum height=0.95cm] (d) at (1.1,0) {private key $d$\\[-1pt]{\scriptsize a secret number}};
+  \node[cbox, minimum width=2.6cm, minimum height=0.95cm] (P) at (7.0,0) {public key $P=dG$\\[-1pt]{\scriptsize on chain}};
+  \draw[arr] ($(d.east)+(0,0.18)$) -- node[above, lab]{easy: one multiplication} ($(P.west)+(0,0.18)$);
+  \draw[farr, line width=1.2pt, solid] ($(P.west)+(0,-0.18)$) -- node[below, font=\sffamily\scriptsize\bfseries, text=forger]{Shor: also easy} ($(d.east)+(0,-0.18)$);
+  \node[fbox, solid, text width=3.6cm, minimum height=0.95cm, anchor=west] (v1) at (9.6,0)
+    {\textbf{\textcolor{forger}{\ding{55}} broken outright}\\[-1pt]{\scriptsize anyone with the machine can sign}};
+  % --- Grover row
+  \node[ttl, anchor=west] at (-0.2,-1.35) {Hash functions (SHA-256, RIPEMD-160)};
+  \node[hbox, minimum width=2.6cm, minimum height=0.95cm] (s) at (1.1,-2.7) {secret $s$\\[-1pt]{\scriptsize a random string}};
+  \node[cbox, minimum width=2.6cm, minimum height=0.95cm] (H) at (7.0,-2.7) {hash $H(s)$\\[-1pt]{\scriptsize on chain}};
+  \draw[arr] ($(s.east)+(0,0.18)$) -- node[above, lab]{easy: one hash} ($(H.west)+(0,0.18)$);
+  \draw[farr] ($(H.west)+(0,-0.18)$) -- node[below, font=\sffamily\scriptsize, text=forger]{Grover: $\sqrt{N}$ steps} ($(s.east)+(0,-0.18)$);
+  \node[gbox, text width=3.6cm, minimum height=0.95cm, anchor=west] (v2) at (9.6,-2.7)
+    {\textbf{\textcolor{good}{\ding{51}} only a square root off}\\[-1pt]{\scriptsize $2^{128}$ classical $\to 2^{64}$ quantum}};
+  \draw[black!25, line width=0.5pt] (-0.2,-1.0) -- (13.4,-1.0);
+\end{tikzpicture}

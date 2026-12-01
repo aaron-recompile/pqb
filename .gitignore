@@ -1,0 +1,57 @@
+# --- secrets and vault material: a vault's seed IS its spending authority --------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.json
+seed.key
+journal.jsonl
+SPENT-DO-NOT-REUSE
+*.vault/
+# a vault folder is named pqvault/ by default; the Electrum plugin source shares the name
+pqvault/
+!electrum/pqvault/
+pqcloud/
+
+# --- dependencies and build output ----------------------------------------------------------
+node_modules/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.wrangler/
+.dev.vars
+explorer/index/regtest.json
+
+# --- the consensus oracle, built locally against a Bitcoin Core tree -----------------------
+pqb/src/pqb/_research/lab/sxlab
+pqb/src/pqb/_research/lab/t03lab
+*.o
+
+# --- LaTeX by-products ------------------------------------------------------------------------
+*.aux
+*.log
+*.blg
+*.bbl
+*.out
+*.toc
+
+# --- editors / OS -----------------------------------------------------------------------------
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# --- kept locally, not published -----------------------------------------------------------
+/electrum/
+/snap/
+/docs/
+/pqb/tests/test_electrum_plugin.py
+/pqb/tests/test_pqb_detect.py
+/pqb/tools/build_electrum_plugin.py

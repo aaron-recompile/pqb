@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Scripts from this origin plus the inline boot guard (pinned by sha256 in build.ts). API
+       calls to https anywhere or a local bridge. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Post-Quantum Bitcoin Block Explorer</title>
+  <!-- Social card: the home page's values. The Worker rewrites the `data-card` ones per route
+       (worker/preview.ts); keep them in sync with its home case. -->
+  <meta name="description" data-card="description" content="Bitcoin a quantum computer can’t steal: UTXOs secured by a hash-based signature scheme. Every post-quantum locking script and spending transaction on the chain, re-executed in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PQB Explorer">
+  <meta property="og:title" data-card="title" content="Post-Quantum Bitcoin Block Explorer">
+  <meta property="og:description" data-card="description" content="Bitcoin a quantum computer can’t steal: UTXOs secured by a hash-based signature scheme. Every post-quantum locking script and spending transaction on the chain, re-executed in your browser.">
+  <meta property="og:image" data-card="image" content="https://pqbexplorer.com/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" data-card="alt" content="PQB Explorer: Bitcoin a quantum computer can’t steal.">
+  <meta property="og:url" data-card="url" content="https://pqbexplorer.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#11131f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' fill='%239a7bff'%3E%E2%9F%81%3C/text%3E%3C/svg%3E">
+  <!-- Start the price and fee calls (always mainnet; src/app/pricing.ts) while the bundle loads.
+       A head start, not a dependency. -->
+  <link rel="preconnect" href="https://mempool.space" crossorigin>
+  <link rel="preload" as="fetch" crossorigin href="https://mempool.space/api/v1/prices">
+  <link rel="preload" as="fetch" crossorigin href="https://mempool.space/api/v1/fees/recommended">
+  <!-- Boot guard: if a blocker, proxy or bad deploy stops the bundle, say so instead of sitting
+       on the placeholder. The CSP pins it by sha256 (build.ts). -->
+  <script data-boot>
+    (function () {
+      var shown = false, waiting = false, timer = null, refused = [], note = '';
+      function add(u) { if (u && refused.indexOf(u) < 0) refused.push(u); }
+      function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+      function cssLoaded() {
+        try { return getComputedStyle(document.documentElement).getPropertyValue('--pqb-css').trim() === 'ok'; }
+        catch (e) { return false; }
+      }
+      // wait a moment so all refusals are collected and a self-recovered app isn't reported
+      function show(why) {
+        if (timer || shown || window.__pqbBooted) return;
+        timer = setTimeout(function () { render(why); }, 400);
+      }
+      function render(why) {
+        if (window.__pqbBooted || shown) return;
+        var el = document.getElementById('page');
+        // a stylesheet can fail before #page exists: wait for it
+        if (!el) {
+          if (!waiting) { waiting = true; addEventListener('DOMContentLoaded', function () { waiting = false; render(why); }); }
+          return;
+        }
+        shown = true;
+        var css = cssLoaded();
+        // stylesheets refused too: the whole host is blocked; scripts only: a path rule
+        var cause = refused.length
+          ? (css ? 'Something refused its code. Stylesheets loaded, so a filter is matching those paths.'
+                 : 'Something refused its code and its stylesheets, which is what a block on the whole site looks like.')
+          : why === 'timeout' ? 'Its code did not finish loading in ' + (LIMIT / 1000) + ' seconds. A slow or filtered connection is the usual cause.'
+          : 'Its code loaded but failed to run.' + (note ? ' ' + esc(note) : '');
+        var list = refused.length
+          ? '<p style="color:#9aa0bd;margin:0 0 1rem">Refused:</p><ul style="color:#9aa0bd;margin:0 0 1.2rem;padding-left:1.1rem;font:400 13px/1.7 ui-monospace,Menlo,monospace;word-break:break-all">'
+            + refused.slice(0, 6).map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>'
+          : '';
+        el.innerHTML = '<div style="max-width:34rem;margin:12vh auto;padding:0 1.4rem;font:400 16px/1.6 ui-sans-serif,system-ui,sans-serif;color:#E4E9F2">'
+          + '<h1 style="font-size:1.4rem;margin:0 0 .6rem">PQB Explorer could not start</h1>'
+          + '<p style="color:#9aa0bd;margin:0 0 .8rem">' + cause + '</p>'
+          + list
+          + '<p style="color:#9aa0bd;margin:0 0 1.2rem">If you use a content blocker: in Safari tap <b>aA</b> in the address bar, choose <b>Turn off Content Blockers</b> for this site, then reload.</p>'
+          + '<p><a href="" style="color:#9DB4FF">Reload</a>'
+          + '<span style="color:#5d6480;font-size:13px"> · ' + esc(why) + ' · css ' + (css ? 'ok' : 'refused')
+          + ' · build ' + esc(document.documentElement.getAttribute('data-build') || '?') + '</span></p></div>';
+      }
+      var LIMIT = 12000;
+      // only scripts and stylesheets count (an image can fail on its own)
+      addEventListener('error', function (e) {
+        var t = e.target;
+        if (!t || t === window) { note = e.message || ''; return show('error'); }
+        var tag = (t.tagName || '').toUpperCase();
+        if (tag !== 'SCRIPT' && !(tag === 'LINK' && t.rel === 'stylesheet')) return;
+        add(t.src || t.href);
+        show('refused');
+      }, true);
+      addEventListener('unhandledrejection', function (e) {
+        note = (e.reason && (e.reason.message || e.reason)) || '';
+        show('rejected');
+      });
+      setTimeout(function () { show('timeout'); }, LIMIT);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/viz.css">
+  <!-- build.ts fills in modulepreload links here -->
+  <!--modulepreload-->
+  <script type="module" src="/app/main.js"></script>
+</head>
+<body>
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+  <div id="app"><main id="page"><div class="skel" role="status" aria-label="Loading">
+    <div class="skel-head"><span class="skel-l" style="width:min(18rem,55%);height:1.5rem"></span><span class="skel-l" style="width:min(26rem,80%)"></span></div>
+    <div class="skel-stats"><span class="skel-box"></span><span class="skel-box"></span><span class="skel-box"></span><span class="skel-box"></span></div>
+    <div class="skel-rows"><span class="skel-l" style="width:92%"></span><span class="skel-l" style="width:74%"></span><span class="skel-l" style="width:86%"></span><span class="skel-l" style="width:61%"></span><span class="skel-l" style="width:80%"></span></div>
+  </div></main></div>
+  <noscript>PQB Explorer needs JavaScript: it re-executes every post-quantum spending transaction in your browser.</noscript>
+</body>
+</html>

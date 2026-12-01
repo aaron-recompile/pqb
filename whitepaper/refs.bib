@@ -1,0 +1,250 @@
+% refs.bib -- bibliography for the PQB (Post-Quantum Bitcoin) whitepaper.
+% Bibliographic facts for QSB, Binohash and prior art were checked against the primary sources
+% on 2026-10-07 (PDFs, eprint pages, bitcoin/bips headers, Crossref). Entries marked
+% "unverified" in a comment were taken from memory or from another paper's reference list.
+
+% ---------------------------------------------------------------- the two works we build on
+@misc{linus2026binohash,
+  author       = {Robin Linus},
+  title        = {Binohash: Transaction Introspection Without Softforks},
+  howpublished = {ZeroSync / Stanford University. \url{https://robinlinus.com/binohash.pdf}},
+  year         = {2026},
+  month        = feb,
+  note         = {Dated 2026-02-25. Discussion:
+                  \url{https://delvingbitcoin.org/t/binohash-transaction-introspection-without-softforks/2288}}
+}
+
+@misc{levy2026qsb,
+  author       = {Avihu Mordechai Levy},
+  title        = {Quantum-Safe {B}itcoin Transactions Without Softforks},
+  howpublished = {StarkWare. \url{https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/blob/main/paper/QSB.pdf}},
+  year         = {2026},
+  month        = apr,
+  note         = {Dated 2026-04-09. Announced at
+                  \url{https://starkware.co/blog/quantum-safe-bitcoin-transactions-without-softforks/}}
+}
+
+@misc{starkware2026mainnet,
+  author       = {{StarkWare}},
+  title        = {The First Quantum-Safe {B}itcoin Transaction Has Been Mined},
+  howpublished = {\url{https://starkware.co/blog/the-first-quantum-safe-bitcoin-transaction-has-been-mined/}},
+  year         = {2026},
+  month        = aug,
+  note         = {Published 2026-08-26; the spend was mined in block 964,199}
+}
+
+@misc{qsbapp,
+  author       = {{StarkWare}},
+  title        = {qsb-app: {QSB} web application and {SDK}},
+  howpublished = {\url{https://github.com/starknet-innovation/qsb-app}},
+  year         = {2026},
+  note         = {Accessed 2026-10-07}
+}
+
+@misc{qsbchallenge,
+  author       = {{StarkWare} and {Yukon} and {Eigen Labs}},
+  title        = {{QSB} Grinding Benchmark},
+  howpublished = {\url{https://github.com/Layr-Labs/quantum-safe-bitcoin-challenge}},
+  year         = {2026},
+  month        = sep,
+  note         = {Launched 2026-09-16; leaderboard at \url{https://yukon.org/qsb}. Figures quoted as of 2026-09-23}
+}
+
+@misc{linus2026sha2ecdsa,
+  author       = {Robin Linus},
+  title        = {{SHA2-ECDSA}: A {SHA}-256 Hash That Is Also a Valid {ECDSA} Signature},
+  howpublished = {\url{https://github.com/RobinLinus/sha2-ecdsa}},
+  year         = {2026},
+  month        = mar,
+  note         = {Repository created 2026-03-20; demonstrated on mainnet in block 941,395}
+}
+
+@misc{borco2024powlocked,
+  author       = {Adam Borco},
+  title        = {{BTC} {PoW}-locked outputs},
+  howpublished = {\url{https://github.com/adambor/btc-pow-locked-outputs}},
+  year         = {2024}
+}
+
+% ---------------------------------------------------------------- related no-fork constructions
+@misc{heilman2024lamport,
+  author       = {Ethan Heilman},
+  title        = {Signing a {B}itcoin Transaction with {L}amport Signatures (no changes needed)},
+  howpublished = {Bitcoin Development Mailing List, \url{https://groups.google.com/g/bitcoindev/c/mR53go5gHIk}},
+  year         = {2024},
+  month        = apr,
+  note         = {Thread started 2024-04-28/29; replies to 2024-11}
+}
+
+@misc{colliderscript,
+  author       = {Ethan Heilman and Victor I. Kolobov and Avihu M. Levy and Andrew Poelstra},
+  title        = {{ColliderScript}: Covenants in {B}itcoin via 160-bit Hash Collisions},
+  howpublished = {Cryptology {ePrint} Archive, Paper 2024/1802, \url{https://eprint.iacr.org/2024/1802}},
+  year         = {2024},
+  month        = nov
+}
+
+@misc{collidervm,
+  author       = {Victor I. Kolobov and Avihu M. Levy and Moni Naor},
+  title        = {{ColliderVM}: Stateful Computation on {B}itcoin without Fraud Proofs},
+  howpublished = {Cryptology {ePrint} Archive, Paper 2025/591, \url{https://eprint.iacr.org/2025/591}},
+  year         = {2025}
+}
+
+% ---------------------------------------------------------------- cryptography
+@techreport{lamport1979,
+  author       = {Leslie Lamport},
+  title        = {Constructing Digital Signatures from a One Way Function},
+  institution  = {SRI International},
+  number       = {CSL-98},
+  year         = {1979},
+  month        = oct,
+  url          = {https://lamport.azurewebsites.net/pubs/dig-sig.pdf}
+}
+
+% LNCS volume 2384 unverified (Crossref returned no volume).
+@inproceedings{reyzin2002better,
+  author       = {Leonid Reyzin and Natan Reyzin},
+  title        = {Better than {BiBa}: Short One-Time Signatures with Fast Signing and Verifying},
+  booktitle    = {Information Security and Privacy (ACISP 2002)},
+  series       = {LNCS},
+  volume       = {2384},
+  pages        = {144--153},
+  publisher    = {Springer},
+  year         = {2002},
+  doi          = {10.1007/3-540-45450-0_11}
+}
+
+% Volume and year unverified (Crossref returned neither).
+@inproceedings{merkle1989certified,
+  author       = {Ralph C. Merkle},
+  title        = {A Certified Digital Signature},
+  booktitle    = {Advances in Cryptology -- CRYPTO '89},
+  series       = {LNCS},
+  volume       = {435},
+  pages        = {218--238},
+  publisher    = {Springer},
+  year         = {1990},
+  doi          = {10.1007/0-387-34805-0_21}
+}
+
+@inproceedings{grover1996,
+  author       = {Lov K. Grover},
+  title        = {A Fast Quantum Mechanical Algorithm for Database Search},
+  booktitle    = {Proceedings of the 28th Annual {ACM} Symposium on Theory of Computing ({STOC} '96)},
+  pages        = {212--219},
+  year         = {1996},
+  doi          = {10.1145/237814.237866}
+}
+
+@article{shor1997,
+  author       = {Peter W. Shor},
+  title        = {Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer},
+  journal      = {SIAM Journal on Computing},
+  volume       = {26},
+  number       = {5},
+  pages        = {1484--1509},
+  year         = {1997},
+  doi          = {10.1137/S0097539795293172}
+}
+
+@misc{nist2016cfp,
+  author       = {{National Institute of Standards and Technology}},
+  title        = {Submission Requirements and Evaluation Criteria for the Post-Quantum Cryptography Standardization Process},
+  howpublished = {\url{https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/call-for-proposals-final-dec-2016.pdf}},
+  year         = {2016},
+  month        = dec,
+  note         = {Security strength categories: Section 4.A.5}
+}
+
+@techreport{chaincode2025,
+  author       = {Anthony Milton and Clara Shikhelman},
+  title        = {Bitcoin and Quantum Computing: Current Status and Future Directions},
+  institution  = {Chaincode Labs},
+  year         = {2025},
+  month        = jun,
+  url          = {https://chaincode.com/bitcoin-post-quantum.pdf}
+}
+
+% ---------------------------------------------------------------- Bitcoin specifications
+@misc{bip66,
+  author       = {Pieter Wuille},
+  title        = {{BIP} 66: Strict {DER} Signatures},
+  howpublished = {\url{https://github.com/bitcoin/bips/blob/master/bip-0066.mediawiki}},
+  year         = {2015}
+}
+
+@misc{bip143,
+  author       = {Johnson Lau and Pieter Wuille},
+  title        = {{BIP} 143: Transaction Signature Verification for Version 0 Witness Program},
+  howpublished = {\url{https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki}},
+  year         = {2016}
+}
+
+@misc{bip341,
+  author       = {Pieter Wuille and Jonas Nick and Anthony Towns},
+  title        = {{BIP} 341: Taproot: {SegWit} Version 1 Spending Rules},
+  howpublished = {\url{https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki}},
+  year         = {2020}
+}
+
+@misc{bip342,
+  author       = {Pieter Wuille and Jonas Nick and Anthony Towns},
+  title        = {{BIP} 342: Validation of Taproot Scripts},
+  howpublished = {\url{https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki}},
+  year         = {2020}
+}
+
+@misc{bip54,
+  author       = {Antoine Poinsot},
+  title        = {{BIP} 54: Consensus Cleanup},
+  howpublished = {\url{https://github.com/bitcoin/bips/blob/master/bip-0054.md}},
+  year         = {2025}
+}
+
+@misc{bip360,
+  author       = {{BIP 360 authors}},
+  title        = {{BIP} 360: Pay to Merkle Root ({P2MR})},
+  howpublished = {\url{https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki}},
+  year         = {2026},
+  note         = {Draft; merged 2026-02-11}
+}
+
+@misc{bip361,
+  author       = {Jameson Lopp and others},
+  title        = {{BIP} 361: Post Quantum Migration and Legacy Signature Sunset},
+  howpublished = {\url{https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki}},
+  year         = {2026},
+  note         = {Draft; read 2026-09-27}
+}
+
+@misc{todd2013single,
+  author       = {Peter Todd},
+  title        = {{SIGHASH\_SINGLE} bug},
+  howpublished = {\url{https://bitcointalk.org/index.php?topic=260595.0}},
+  year         = {2013},
+  note         = {Cited after Binohash's reference list; not re-read}
+}
+
+@misc{slipstream,
+  author       = {{MARA}},
+  title        = {Slipstream: direct transaction submission},
+  howpublished = {\url{https://slipstream.mara.com}},
+  year         = {2026},
+  note         = {API description at \url{https://slipstream.mara.com/docs/openapi.json}; accessed 2026-10}
+}
+
+% ---------------------------------------------------------------- this project
+@misc{pqb,
+  author       = {{pqb contributors}},
+  title        = {pqb: post-quantum {B}itcoin spending with no fork},
+  howpublished = {\url{https://github.com/fireblocks-labs/pqb}, directory \texttt{pqb/}},
+  year         = {2026}
+}
+
+@misc{pqbexplorer,
+  author       = {{pqb contributors}},
+  title        = {PQB Explorer: a block explorer for post-quantum {B}itcoin outputs},
+  howpublished = {\url{https://pqbexplorer.com}},
+  year         = {2026}
+}

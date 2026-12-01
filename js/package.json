@@ -1,0 +1,26 @@
+{
+  "name": "@pqb/core",
+  "version": "0.1.0",
+  "description": "pqb in TypeScript: PQB (Post-Quantum Bitcoin) vault scripts, BIP85 vault seeds, deposit addresses. Byte-identical to the Python reference. Unaudited research code.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": { ".": "./dist/src/index.js" },
+  "files": ["dist/src"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "vectors": "cd ../pqb && PYTHONPATH=src python3 tools/js_vectors.py > ../js/test/vectors.json"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@scure/base": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.5.1",
+    "typescript": "5.9.3"
+  }
+}

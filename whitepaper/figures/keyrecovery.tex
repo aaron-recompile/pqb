@@ -1,0 +1,24 @@
+% Figure: a fixed signature plus this transaction yields a public key (ECDSA key recovery).
+% Formula: eq. (recovery) in the paper. Candidate count 2 or 4.
+\begin{tikzpicture}
+  \node[cbox, text width=2.9cm, minimum height=1.5cm] (sig) at (-0.6,0)
+    {\textbf{in the script}\\fixed signature\\$(r,s)$\\[-1pt]{\scriptsize nobody can change it}};
+  \node[hbox, text width=2.6cm] (txa) at (2.9,1.45) {transaction A\\{\scriptsize pays Alice}};
+  \node[fbox, text width=2.6cm] (txb) at (2.9,-1.45) {transaction B\\{\scriptsize pays Mallory}};
+  \node[nbox, text width=1.6cm] (za) at (7.0,1.45) {digest $z_A$};
+  \node[nbox, text width=1.6cm] (zb) at (7.0,-1.45) {digest $z_B$};
+  \node[box, fill=white, text width=3.3cm, minimum height=1.25cm] (rec) at (7.0,0)
+    {key recovery\\$P=r^{-1}(sR-zG)$};
+  \node[hbox, text width=2.7cm] (pa) at (11.3,1.45) {key $P_A$\\{\scriptsize (2 or 4 candidates)}};
+  \node[fbox, text width=2.7cm] (pb) at (11.3,-1.45) {key $P_B$\\{\scriptsize unrelated to $P_A$}};
+  \draw[arr] (txa) -- node[above, lab]{hash} (za);
+  \draw[arr] (txb) -- node[below, lab]{hash} (zb);
+  \draw[arr] (za) -- (rec);
+  \draw[arr] (zb) -- (rec);
+  \draw[arr] (sig.east) -- (rec.west);
+  \draw[arr] (rec.east) to[out=0, in=180] (pa.west);
+  \draw[arr] (rec.east) to[out=0, in=180] (pb.west);
+  \node[lab, text width=13.5cm, anchor=north] at (5.3,-2.35)
+    {Nobody chooses $P$ and nobody knows its private key. A quantum computer could find it, but the
+     script never asks anyone to sign with $P$:\\ $P$ only carries the transaction's fingerprint onto the stack, where the next opcode hashes it.};
+\end{tikzpicture}

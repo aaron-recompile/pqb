@@ -1,0 +1,16 @@
+node_modules/
+dist/
+# local discoveries from a private regtest chain; mainnet/testnet indexes are public and shipped
+index/regtest.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+.DS_Store
+
+# the real deployment config: wrangler.toml stays the publishable template
+wrangler.prod.toml
+# backdrop frames for the social cards; the finished web/og/*.jpg are what ships
+tools/.og-frames/

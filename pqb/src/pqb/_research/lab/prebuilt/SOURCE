@@ -1,0 +1,2 @@
+bitcoin-core 4519933391dd23dbf1a4eceec6dd53d2e9e71cc3 (2026-09-03)
+libevent 2.1, statically linked. Wrappers compiled at -O1.

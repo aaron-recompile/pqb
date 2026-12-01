@@ -1,0 +1,6 @@
+whitepaper.log
+whitepaper.blg
+*.aux
+*.out
+*.toc
+*.bbl
