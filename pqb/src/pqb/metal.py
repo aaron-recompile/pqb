@@ -32,6 +32,7 @@ BENCH_SECONDS = 8
 # and every local run's own rates are kept (`learn`).
 MEASURED = {
     'Apple M1 Pro': (2.40e8, 2.93e8, 1.68e8),      # 14-core GPU, 2026-11-17
+    'Apple M2 Pro': (2.80e8, 3.26e8, 2.07e8),      # 16-core GPU, 2026-12-04
 }
 
 

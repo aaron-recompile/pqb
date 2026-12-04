@@ -267,7 +267,8 @@ $ pqb grind local --bench            # this GPU's rate per stage kind, and a who
 
 An M1 Pro (14-core GPU) runs 240 M, 293 M and 168 M trials per second on the pin and the two
 rounds, about 1/25 of an RTX 4090: a whole spending transaction's grind is about 8 days there, against about $3 and
-10-30 minutes on rented GPUs. `grind local` first runs the known-answer self-test a rented box
+10-30 minutes on rented GPUs. An M2 Pro (16-core GPU) runs 280 M, 326 M and 207 M, about 1/21 of
+an RTX 4090 and about 7 days. `grind local` first runs the known-answer self-test a rented box
 runs, then works exactly like `pqb cloud grind`: every hit re-derived here, each round's subsets
 searched once, a re-pin when a round is empty. Ctrl-C keeps the solved stages and a round's
 searched part, in the same ledger `pqb cloud grind` resumes from, so a grind begun on the Mac can
