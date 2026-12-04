@@ -5,10 +5,12 @@ Both the funding transaction and the spend break relay policy rules (a bare mult
 scriptPubKey is not a standard template), so they go in miner-direct: `generateblock` on regtest,
 MARA Slipstream on mainnet and testnet4.
 """
+import base64
 import json
 import subprocess
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from .errors import NodeError
@@ -56,8 +58,16 @@ class Node:
         method, params = args[0], [_coerce(a) for a in args[1:]]
         body = json.dumps({'jsonrpc': '1.0', 'id': 'pqb',
                            'method': method, 'params': params}).encode()
-        req = urllib.request.Request(url, data=body,
-                                     headers={'Content-Type': 'application/json'})
+        headers = {'Content-Type': 'application/json'}
+        # urllib does not act on the user:pass@ part of a URL (it takes it for part of the host
+        # name), so send it the way bitcoind expects it: as HTTP Basic credentials
+        parts = urllib.parse.urlsplit(url)
+        if parts.username is not None:
+            cred = '%s:%s' % (urllib.parse.unquote(parts.username),
+                              urllib.parse.unquote(parts.password or ''))
+            headers['Authorization'] = 'Basic ' + base64.b64encode(cred.encode()).decode()
+            url = urllib.parse.urlunsplit(parts._replace(netloc=parts.netloc.rpartition('@')[2]))
+        req = urllib.request.Request(url, data=body, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 payload = json.load(resp)
